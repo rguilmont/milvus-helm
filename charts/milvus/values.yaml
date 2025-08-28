@@ -20,9 +20,9 @@ image:
     # pullSecrets:
     #   - myRegistryKeySecretName
 
-# Global node selector
-# If set, this will apply to all milvus components
-# Individual components can be set to a different node selector
+    # Global node selector
+    # If set, this will apply to all milvus components
+    # Individual components can be set to a different node selector
 nodeSelector: {}
 
 # Global tolerations
@@ -141,12 +141,12 @@ ingress:
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
   labels: {}
   rules:
-    - host: "milvus-example.local"
-      path: "/"
-      pathType: "Prefix"
-    # - host: "milvus-example2.local"
-    #   path: "/otherpath"
-    #   pathType: "Prefix"
+  - host: "milvus-example.local"
+    path: "/"
+    pathType: "Prefix"
+  # - host: "milvus-example2.local"
+  #   path: "/otherpath"
+  #   pathType: "Prefix"
   tls: []
   #  - secretName: chart-example-tls
   #    hosts:
@@ -157,6 +157,7 @@ serviceAccount:
   name:
   annotations:
   labels:
+
 
 metrics:
   enabled: true
@@ -188,10 +189,10 @@ readinessProbe:
 log:
   level: "info"
   file:
-    maxSize: 300    # MB
-    maxAge: 10    # day
+    maxSize: 300 # MB
+    maxAge: 10 # day
     maxBackups: 20
-  format: "text"    # text/json
+  format: "text" # text/json
 
   persistence:
     mountPath: "/milvus/logs"
@@ -225,7 +226,7 @@ heaptrack:
     pullPolicy: IfNotPresent
 
 standalone:
-  replicas: 1  # Run standalone mode with replication disabled
+  replicas: 1 # Run standalone mode with replication disabled
   resources: {}
   # Set local storage size in resources
   # resources:
@@ -236,16 +237,16 @@ standalone:
   tolerations: []
   securityContext: {}
   containerSecurityContext: {}
-  topologySpreadConstraints: []  # Component specific topologySpreadConstraints
+  topologySpreadConstraints: [] # Component specific topologySpreadConstraints
   extraEnv: []
   heaptrack:
     enabled: false
   disk:
     enabled: true
     size:
-      enabled: false  # Enable local storage size limit
+      enabled: false # Enable local storage size limit
   profiling:
-    enabled: false  # Enable live profiling
+    enabled: false # Enable live profiling
 
   ## Default message queue for milvus standalone
   ## Supported value: rocksmq, natsmq, pulsar, kafka and woodpecker
@@ -281,32 +282,32 @@ proxy:
   tolerations: []
   securityContext: {}
   containerSecurityContext: {}
-  topologySpreadConstraints: []  # Component specific topologySpreadConstraints
+  topologySpreadConstraints: [] # Component specific topologySpreadConstraints
   extraEnv: []
   heaptrack:
     enabled: false
   profiling:
-    enabled: false  # Enable live profiling
+    enabled: false # Enable live profiling
   http:
-    enabled: true  # whether to enable http rest server
+    enabled: true # whether to enable http rest server
     debugMode:
       enabled: false
   # Mount a TLS secret into proxy pod
   tls:
     enabled: false
-## when enabling proxy.tls, all items below should be uncommented and the key and crt values should be populated.
-#    enabled: true
-#    secretName: milvus-tls
-## expecting base64 encoded values here: i.e. $(cat tls.crt | base64 -w 0) and $(cat tls.key | base64 -w 0)
-#    key: LS0tLS1CRUdJTiBQU--REDUCT
-#    crt: LS0tLS1CRUdJTiBDR--REDUCT
-#  volumes:
-#  - secret:
-#      secretName: milvus-tls
-#    name: milvus-tls
-#  volumeMounts:
-#  - mountPath: /etc/milvus/certs/
-#    name: milvus-tls
+  ## when enabling proxy.tls, all items below should be uncommented and the key and crt values should be populated.
+  #    enabled: true
+  #    secretName: milvus-tls
+  ## expecting base64 encoded values here: i.e. $(cat tls.crt | base64 -w 0) and $(cat tls.key | base64 -w 0)
+  #    key: LS0tLS1CRUdJTiBQU--REDUCT
+  #    crt: LS0tLS1CRUdJTiBDR--REDUCT
+  #  volumes:
+  #  - secret:
+  #      secretName: milvus-tls
+  #    name: milvus-tls
+  #  volumeMounts:
+  #  - mountPath: /etc/milvus/certs/
+  #    name: milvus-tls
   # Deployment strategy, default is RollingUpdate
   # Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment
   strategy: {}
@@ -320,21 +321,21 @@ proxy:
 rootCoordinator:
   enabled: false
   # You can set the number of replicas greater than 1, only if enable active standby
-  replicas: 1  # Run Root Coordinator mode with replication disabled
+  replicas: 1 # Run Root Coordinator mode with replication disabled
   resources: {}
   nodeSelector: {}
   affinity: {}
   tolerations: []
   securityContext: {}
   containerSecurityContext: {}
-  topologySpreadConstraints: []  # Component specific topologySpreadConstraints
+  topologySpreadConstraints: [] # Component specific topologySpreadConstraints
   extraEnv: []
   heaptrack:
     enabled: false
   profiling:
-    enabled: false  # Enable live profiling
+    enabled: false # Enable live profiling
   activeStandby:
-    enabled: false  # Enable active-standby when you set multiple replicas for root coordinator
+    enabled: false # Enable active-standby when you set multiple replicas for root coordinator
   # Deployment strategy, default is RollingUpdate
   # Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment
   strategy: {}
@@ -349,21 +350,21 @@ rootCoordinator:
 queryCoordinator:
   enabled: false
   # You can set the number of replicas greater than 1, only if enable active standby
-  replicas: 1  # Run Query Coordinator mode with replication disabled
+  replicas: 1 # Run Query Coordinator mode with replication disabled
   resources: {}
   nodeSelector: {}
   affinity: {}
   tolerations: []
   securityContext: {}
   containerSecurityContext: {}
-  topologySpreadConstraints: []  # Component specific topologySpreadConstraints
+  topologySpreadConstraints: [] # Component specific topologySpreadConstraints
   extraEnv: []
   heaptrack:
     enabled: false
   profiling:
-    enabled: false  # Enable live profiling
+    enabled: false # Enable live profiling
   activeStandby:
-    enabled: false  # Enable active-standby when you set multiple replicas for query coordinator
+    enabled: false # Enable active-standby when you set multiple replicas for query coordinator
   # Deployment strategy, default is RollingUpdate
   # Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment
   strategy: {}
@@ -391,16 +392,16 @@ queryNode:
   tolerations: []
   securityContext: {}
   containerSecurityContext: {}
-  topologySpreadConstraints: []  # Component specific topologySpreadConstraints
+  topologySpreadConstraints: [] # Component specific topologySpreadConstraints
   extraEnv: []
   heaptrack:
     enabled: false
   disk:
-    enabled: true  # Enable querynode load disk index, and search on disk index
+    enabled: true # Enable querynode load disk index, and search on disk index
     size:
-      enabled: false  # Enable local storage size limit
+      enabled: false # Enable local storage size limit
   profiling:
-    enabled: false  # Enable live profiling
+    enabled: false # Enable live profiling
   # Deployment strategy, default is RollingUpdate
   # Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment
   strategy: {}
@@ -415,21 +416,21 @@ queryNode:
 indexCoordinator:
   enabled: false
   # You can set the number of replicas greater than 1, only if enable active standby
-  replicas: 1   # Run Index Coordinator mode with replication disabled
+  replicas: 1 # Run Index Coordinator mode with replication disabled
   resources: {}
   nodeSelector: {}
   affinity: {}
   tolerations: []
   securityContext: {}
   containerSecurityContext: {}
-  topologySpreadConstraints: []  # Component specific topologySpreadConstraints
+  topologySpreadConstraints: [] # Component specific topologySpreadConstraints
   extraEnv: []
   heaptrack:
     enabled: false
   profiling:
-    enabled: false  # Enable live profiling
+    enabled: false # Enable live profiling
   activeStandby:
-    enabled: false  # Enable active-standby when you set multiple replicas for index coordinator
+    enabled: false # Enable active-standby when you set multiple replicas for index coordinator
   # Deployment strategy, default is RollingUpdate
   # Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment
   strategy: {}
@@ -456,16 +457,16 @@ indexNode:
   tolerations: []
   securityContext: {}
   containerSecurityContext: {}
-  topologySpreadConstraints: []  # Component specific topologySpreadConstraints
+  topologySpreadConstraints: [] # Component specific topologySpreadConstraints
   extraEnv: []
   heaptrack:
     enabled: false
   profiling:
-    enabled: false  # Enable live profiling
+    enabled: false # Enable live profiling
   disk:
-    enabled: true  # Enable index node build disk vector index
+    enabled: true # Enable index node build disk vector index
     size:
-      enabled: false  # Enable local storage size limit
+      enabled: false # Enable local storage size limit
   # Deployment strategy, default is RollingUpdate
   # Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment
   strategy: {}
@@ -479,21 +480,21 @@ indexNode:
 dataCoordinator:
   enabled: false
   # You can set the number of replicas greater than 1, only if enable active standby
-  replicas: 1           # Run Data Coordinator mode with replication disabled
+  replicas: 1 # Run Data Coordinator mode with replication disabled
   resources: {}
   nodeSelector: {}
   affinity: {}
   tolerations: []
   securityContext: {}
   containerSecurityContext: {}
-  topologySpreadConstraints: []  # Component specific topologySpreadConstraints
+  topologySpreadConstraints: [] # Component specific topologySpreadConstraints
   extraEnv: []
   heaptrack:
     enabled: false
   profiling:
-    enabled: false  # Enable live profiling
+    enabled: false # Enable live profiling
   activeStandby:
-    enabled: false  # Enable active-standby when you set multiple replicas for data coordinator
+    enabled: false # Enable active-standby when you set multiple replicas for data coordinator
   # Deployment strategy, default is RollingUpdate
   # Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment
   strategy: {}
@@ -515,12 +516,12 @@ dataNode:
   tolerations: []
   securityContext: {}
   containerSecurityContext: {}
-  topologySpreadConstraints: []  # Component specific topologySpreadConstraints
+  topologySpreadConstraints: [] # Component specific topologySpreadConstraints
   extraEnv: []
   heaptrack:
     enabled: false
   profiling:
-    enabled: false  # Enable live profiling
+    enabled: false # Enable live profiling
   # Deployment strategy, default is RollingUpdate
   # Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment
   strategy: {}
@@ -536,21 +537,21 @@ dataNode:
 mixCoordinator:
   enabled: true
   # You can set the number of replicas greater than 1, only if enable active standby
-  replicas: 1           # Run Mixture Coordinator mode with replication disabled
+  replicas: 1 # Run Mixture Coordinator mode with replication disabled
   resources: {}
   nodeSelector: {}
   affinity: {}
   tolerations: []
   securityContext: {}
   containerSecurityContext: {}
-  topologySpreadConstraints: []  # Component specific topologySpreadConstraints
+  topologySpreadConstraints: [] # Component specific topologySpreadConstraints
   extraEnv: []
   heaptrack:
     enabled: false
   profiling:
-    enabled: false  # Enable live profiling
+    enabled: false # Enable live profiling
   activeStandby:
-    enabled: false  # Enable active-standby when you set multiple replicas for Mixture coordinator
+    enabled: false # Enable active-standby when you set multiple replicas for Mixture coordinator
   # Deployment strategy, default is RollingUpdate
   # Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment
   strategy: {}
@@ -573,7 +574,7 @@ streamingNode:
   heaptrack:
     enabled: false
   profiling:
-    enabled: false  # Enable live profiling
+    enabled: false # Enable live profiling
   strategy: {}
 
 attu:
@@ -602,29 +603,29 @@ attu:
     # kubernetes.io/ingress.class: nginx
     labels: {}
     hosts:
-      - milvus-attu.local
+    - milvus-attu.local
     tls: []
     #  - secretName: chart-attu-tls
     #    hosts:
     #      - milvus-attu.local
-  
+
   route:
     enabled: false
     host: ""
     annotations: {}
     labels: {}
     tls:
-      termination: edge  # edge, passthrough, or reencrypt
-      insecureEdgeTerminationPolicy: Redirect  # None, Redirect, or Allow
+      termination: edge # edge, passthrough, or reencrypt
+      insecureEdgeTerminationPolicy: Redirect # None, Redirect, or Allow
       # certificate: ""
       # key: ""
       # caCertificate: ""
       # destinationCACertificate: ""
 
 
-## Configuration values for the minio dependency
-## ref: https://github.com/zilliztech/milvus-helm/blob/master/charts/minio/README.md
-##
+      ## Configuration values for the minio dependency
+      ## ref: https://github.com/zilliztech/milvus-helm/blob/master/charts/minio/README.md
+      ##
 
 minio:
   enabled: true
@@ -822,16 +823,7 @@ pulsarv3:
       PULSAR_MEM: >
         -Xms256m -Xmx256m
       PULSAR_GC: >
-        -XX:+UseG1GC
-        -XX:MaxGCPauseMillis=10
-        -Dcom.sun.management.jmxremote
-        -Djute.maxbuffer=10485760
-        -XX:+ParallelRefProcEnabled
-        -XX:+UnlockExperimentalVMOptions
-        -XX:+DoEscapeAnalysis
-        -XX:+DisableExplicitGC
-        -XX:+ExitOnOutOfMemoryError
-        -XX:+PerfDisableSharedMem
+        -XX:+UseG1GC -XX:MaxGCPauseMillis=10 -Dcom.sun.management.jmxremote -Djute.maxbuffer=10485760 -XX:+ParallelRefProcEnabled -XX:+UnlockExperimentalVMOptions -XX:+DoEscapeAnalysis -XX:+DisableExplicitGC -XX:+ExitOnOutOfMemoryError -XX:+PerfDisableSharedMem
 
   bookkeeper:
     pdb:
@@ -862,22 +854,9 @@ pulsarv3:
         local_storage: false
     configData:
       PULSAR_MEM: >
-        -Xms4096m
-        -Xmx4096m
-        -XX:MaxDirectMemorySize=8192m
+        -Xms4096m -Xmx4096m -XX:MaxDirectMemorySize=8192m
       PULSAR_GC: >
-        -XX:+UseG1GC
-        -XX:MaxGCPauseMillis=10
-        -XX:+ParallelRefProcEnabled
-        -XX:+UnlockExperimentalVMOptions
-        -XX:+DoEscapeAnalysis
-        -XX:ParallelGCThreads=4
-        -XX:ConcGCThreads=4
-        -XX:G1NewSizePercent=50
-        -XX:+DisableExplicitGC
-        -XX:-ResizePLAB
-        -XX:+ExitOnOutOfMemoryError
-        -XX:+PerfDisableSharedMem
+        -XX:+UseG1GC -XX:MaxGCPauseMillis=10 -XX:+ParallelRefProcEnabled -XX:+UnlockExperimentalVMOptions -XX:+DoEscapeAnalysis -XX:ParallelGCThreads=4 -XX:ConcGCThreads=4 -XX:G1NewSizePercent=50 -XX:+DisableExplicitGC -XX:-ResizePLAB -XX:+ExitOnOutOfMemoryError -XX:+PerfDisableSharedMem
       nettyMaxFrameSizeBytes: "104867840"
   autorecovery:
     affinity:
@@ -920,20 +899,7 @@ pulsarv3:
       PULSAR_MEM: >
         -Xms4096m -Xmx4096m -XX:MaxDirectMemorySize=8192m
       PULSAR_GC: >
-        -XX:+UseG1GC
-        -XX:MaxGCPauseMillis=10
-        -Dio.netty.leakDetectionLevel=disabled
-        -Dio.netty.recycler.linkCapacity=1024
-        -XX:+ParallelRefProcEnabled
-        -XX:+UnlockExperimentalVMOptions
-        -XX:+DoEscapeAnalysis
-        -XX:ParallelGCThreads=4
-        -XX:ConcGCThreads=4
-        -XX:G1NewSizePercent=50
-        -XX:+DisableExplicitGC
-        -XX:-ResizePLAB
-        -XX:+ExitOnOutOfMemoryError
-        -XX:+PerfDisableSharedMem
+        -XX:+UseG1GC -XX:MaxGCPauseMillis=10 -Dio.netty.leakDetectionLevel=disabled -Dio.netty.recycler.linkCapacity=1024 -XX:+ParallelRefProcEnabled -XX:+UnlockExperimentalVMOptions -XX:+DoEscapeAnalysis -XX:ParallelGCThreads=4 -XX:ConcGCThreads=4 -XX:G1NewSizePercent=50 -XX:+DisableExplicitGC -XX:-ResizePLAB -XX:+ExitOnOutOfMemoryError -XX:+PerfDisableSharedMem
       managedLedgerDefaultEnsembleSize: "2"
       managedLedgerDefaultWriteQuorum: "2"
       managedLedgerDefaultAckQuorum: "2"
@@ -964,20 +930,7 @@ pulsarv3:
       PULSAR_MEM: >
         -Xms512m -Xmx512m -XX:MaxDirectMemorySize=2048m
       PULSAR_GC: >
-        -XX:+UseG1GC
-        -XX:MaxGCPauseMillis=10
-        -Dio.netty.leakDetectionLevel=disabled
-        -Dio.netty.recycler.linkCapacity=1024
-        -XX:+ParallelRefProcEnabled
-        -XX:+UnlockExperimentalVMOptions
-        -XX:+DoEscapeAnalysis
-        -XX:ParallelGCThreads=4
-        -XX:ConcGCThreads=4
-        -XX:G1NewSizePercent=50
-        -XX:+DisableExplicitGC
-        -XX:-ResizePLAB
-        -XX:+ExitOnOutOfMemoryError
-        -XX:+PerfDisableSharedMem
+        -XX:+UseG1GC -XX:MaxGCPauseMillis=10 -Dio.netty.leakDetectionLevel=disabled -Dio.netty.recycler.linkCapacity=1024 -XX:+ParallelRefProcEnabled -XX:+UnlockExperimentalVMOptions -XX:+DoEscapeAnalysis -XX:ParallelGCThreads=4 -XX:ConcGCThreads=4 -XX:G1NewSizePercent=50 -XX:+DisableExplicitGC -XX:-ResizePLAB -XX:+ExitOnOutOfMemoryError -XX:+PerfDisableSharedMem
       httpNumThreads: "8"
     ports:
       http: 80
@@ -1008,7 +961,7 @@ pulsar:
   fullnameOverride: ""
   persistence: true
 
-  maxMessageSize: "5242880"  # 5 * 1024 * 1024 Bytes, Maximum size of each message in pulsar.
+  maxMessageSize: "5242880" # 5 * 1024 * 1024 Bytes, Maximum size of each message in pulsar.
 
   rbac:
     enabled: false
@@ -1018,7 +971,7 @@ pulsar:
   affinity:
     anti_affinity: false
 
-## enableAntiAffinity: no
+  ## enableAntiAffinity: no
 
   components:
     zookeeper: true
@@ -1070,17 +1023,9 @@ pulsar:
         cpu: 0.3
     configData:
       PULSAR_MEM: >
-        -Xms1024m
-        -Xmx1024m
+        -Xms1024m -Xmx1024m
       PULSAR_GC: >
-         -Dcom.sun.management.jmxremote
-         -Djute.maxbuffer=10485760
-         -XX:+ParallelRefProcEnabled
-         -XX:+UnlockExperimentalVMOptions
-         -XX:+DoEscapeAnalysis
-         -XX:+DisableExplicitGC
-         -XX:+PerfDisableSharedMem
-         -Dzookeeper.forceSync=no
+        -Dcom.sun.management.jmxremote -Djute.maxbuffer=10485760 -XX:+ParallelRefProcEnabled -XX:+UnlockExperimentalVMOptions -XX:+DoEscapeAnalysis -XX:+DisableExplicitGC -XX:+PerfDisableSharedMem -Dzookeeper.forceSync=no
     pdb:
       usePolicy: false
 
@@ -1099,24 +1044,9 @@ pulsar:
         cpu: 1
     configData:
       PULSAR_MEM: >
-        -Xms4096m
-        -Xmx4096m
-        -XX:MaxDirectMemorySize=8192m
+        -Xms4096m -Xmx4096m -XX:MaxDirectMemorySize=8192m
       PULSAR_GC: >
-        -Dio.netty.leakDetectionLevel=disabled
-        -Dio.netty.recycler.linkCapacity=1024
-        -XX:+UseG1GC -XX:MaxGCPauseMillis=10
-        -XX:+ParallelRefProcEnabled
-        -XX:+UnlockExperimentalVMOptions
-        -XX:+DoEscapeAnalysis
-        -XX:ParallelGCThreads=32
-        -XX:ConcGCThreads=32
-        -XX:G1NewSizePercent=50
-        -XX:+DisableExplicitGC
-        -XX:-ResizePLAB
-        -XX:+ExitOnOutOfMemoryError
-        -XX:+PerfDisableSharedMem
-        -XX:+PrintGCDetails
+        -Dio.netty.leakDetectionLevel=disabled -Dio.netty.recycler.linkCapacity=1024 -XX:+UseG1GC -XX:MaxGCPauseMillis=10 -XX:+ParallelRefProcEnabled -XX:+UnlockExperimentalVMOptions -XX:+DoEscapeAnalysis -XX:ParallelGCThreads=32 -XX:ConcGCThreads=32 -XX:G1NewSizePercent=50 -XX:+DisableExplicitGC -XX:-ResizePLAB -XX:+ExitOnOutOfMemoryError -XX:+PerfDisableSharedMem -XX:+PrintGCDetails
       nettyMaxFrameSizeBytes: "104867840"
     pdb:
       usePolicy: false
@@ -1132,21 +1062,9 @@ pulsar:
         cpu: 1.5
     configData:
       PULSAR_MEM: >
-        -Xms4096m
-        -Xmx4096m
-        -XX:MaxDirectMemorySize=8192m
+        -Xms4096m -Xmx4096m -XX:MaxDirectMemorySize=8192m
       PULSAR_GC: >
-        -Dio.netty.leakDetectionLevel=disabled
-        -Dio.netty.recycler.linkCapacity=1024
-        -XX:+ParallelRefProcEnabled
-        -XX:+UnlockExperimentalVMOptions
-        -XX:+DoEscapeAnalysis
-        -XX:ParallelGCThreads=32
-        -XX:ConcGCThreads=32
-        -XX:G1NewSizePercent=50
-        -XX:+DisableExplicitGC
-        -XX:-ResizePLAB
-        -XX:+ExitOnOutOfMemoryError
+        -Dio.netty.leakDetectionLevel=disabled -Dio.netty.recycler.linkCapacity=1024 -XX:+ParallelRefProcEnabled -XX:+UnlockExperimentalVMOptions -XX:+DoEscapeAnalysis -XX:ParallelGCThreads=32 -XX:ConcGCThreads=32 -XX:G1NewSizePercent=50 -XX:+DisableExplicitGC -XX:-ResizePLAB -XX:+ExitOnOutOfMemoryError
       maxMessageSize: "104857600"
       defaultRetentionTimeInMinutes: "10080"
       defaultRetentionSizeInMB: "-1"
@@ -1195,7 +1113,6 @@ pulsar:
       # the image used for running `pulsar-cluster-initialize` job
       repository: apachepulsar/pulsar
       tag: 2.9.5
-
 
 ## Configuration values for the kafka dependency
 ## ref: https://artifacthub.io/packages/helm/bitnami/kafka
@@ -1314,7 +1231,7 @@ externalEtcd:
   ## the endpoints of the external etcd
   ##
   endpoints:
-    - localhost:2379
+  - localhost:2379
 
 ###################################
 # External pulsar
@@ -1324,7 +1241,7 @@ externalPulsar:
   enabled: false
   host: localhost
   port: 6650
-  maxMessageSize: "5242880"  # 5 * 1024 * 1024 Bytes, Maximum size of each message in pulsar.
+  maxMessageSize: "5242880" # 5 * 1024 * 1024 Bytes, Maximum size of each message in pulsar.
   tenant: public
   namespace: default
   authPlugin: ""
@@ -1397,3 +1314,9 @@ tei:
   tolerations: []
   topologySpreadConstraints: []
   extraEnv: []
+
+###################################
+# Deploy extra objects from this charts
+# such as sealedSecrets, ExternalSecrets, etc...
+####################################
+extraObjects: []
